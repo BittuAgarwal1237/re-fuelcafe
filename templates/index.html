@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re-Fuel Bites, Palam – Delhi's Cozy Pure-Veg Hangout | Burgers, Pizza & Shakes</title>
+  <meta name="description" content="Re-Fuel Bites, Palam, New Delhi. Pure veg cafe for Cold Coffee, Maggi, Burgers, Fries, Pasta & Wraps. Dine-in, takeaway & delivery. Open 10am–11pm. ₹300 for two." />
+  <meta name="keywords" content="Re-Fuel Cafe Delhi, Palam cafe, Re-Fuel Bites, best cafe in Palam, ReFuel Raj Nagar" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background-color: #faf4eb;
+      color: #201712;
+    }
+    .font-serif {
+      font-family: "Fraunces", serif;
+    }
+    /* Toast Alert CSS Animations */
+    #sonner-toast-bridge {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-150%);
+      background-color: #201712;
+      color: #fffbf5;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(32, 23, 18, 0.24);
+      z-index: 100;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #sonner-toast-bridge.active {
+      transform: translateX(-50%) translateY(0);
+    }
+    #sonner-toast-bridge.info { border-left: 4px solid #d9582b; }
+    #sonner-toast-bridge.success { border-left: 4px solid #42d275; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d9582b]/20">
+
+  <div id="sonner-toast-bridge" class="flex items-center gap-2">
+    <span id="toast-icon-placeholder"></span>
+    <span id="toast-text-content">Notification message</span>
+  </div>
+
+  <div class="w-full text-[12px] md:text-[13px] bg-[#1d1410] text-[#f8e8d8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5">
+          <span id="status-clock-dot" class="w-1.5 h-1.5 rounded-full transition-colors duration-500"></span>
+          <strong id="status-clock-label">Checking Availability...</strong>
+          <span class="opacity-75">· 10:00 AM – 11:00 PM · Pure Veg</span>
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-[11.5px] opacity-90">
+        <span class="hidden md:inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Palam / Raj Nagar, New Delhi</span>
+        <a href="tel:+917696132376" class="hover:underline transition-all">+91 76961 32376</a>
+        <a href="https://wa.me/917696132376" target="_blank" rel="noreferrer" class="hover:underline transition-all">WhatsApp Order</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 backdrop-blur-xl border-b border-black/[0.065] bg-[#faf4eb]/86">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-[13px] flex items-center justify-center font-bold text-white text-[16px] font-serif bg-gradient-to-br from-[#d9582b] to-[#b7441d]">
+          RF
+        </div>
+        <div>
+          <div class="text-[18px] font-[700] tracking-[-0.015em] font-serif">Re-Fuel Bites</div>
+          <div class="text-[11px] text-neutral-600 -mt-0.5">Palam • Raj Nagar • Delhi</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-7 text-[14.5px] text-neutral-700 font-medium">
+        <a href="#menu" class="hover:text-black transition-colors">Menu</a>
+        <a href="#recommendations" class="hover:text-black transition-colors">Our Recommendations</a>
+        <a href="#visit" class="hover:text-black transition-colors">Visit Us</a>
+        <a href="#contact" class="hover:text-black transition-colors">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://www.zomato.com/ncr/re-fuel-cafe-palam-new-delhi" target="_blank" rel="noreferrer" class="hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-semibold text-white bg-[#d9582b] hover:bg-[#b7441d] shadow-sm transition-all">
+          Order on Zomato
+        </a>
+        <button onclick="toggleMobileMenu()" class="inline-flex md:hidden rounded-full px-3.5 py-2 text-[13px] font-semibold border border-[#d9c8b8] active:bg-[#e9ddd0] transition-all">
+          Menu Menu
+        </button>
+      </div>
+    </div>
+    
+    <div id="mobile-nav-tray" class="hidden md:hidden border-t border-black/[0.05] bg-[#fffbf5] px-4 py-4 space-y-3 shadow-inner">
+      <a href="#menu" onclick="toggleMobileMenu()" class="block text-[15px] font-medium text-neutral-800">The Menu</a>
+      <a href="#recommendations" onclick="toggleMobileMenu()" class="block text-[15px] font-medium text-neutral-800">Our Recommendations</a>
+      <a href="#visit" onclick="toggleMobileMenu()" class="block text-[15px] font-medium text-neutral-800">Location Details</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block text-[15px] font-medium text-neutral-800">Table Reservations</a>
+      <a href="https://www.zomato.com/ncr/re-fuel-cafe-palam-new-delhi" target="_blank" class="block text-center text-[14px] font-bold text-white bg-[#e23744] py-2.5 rounded-xl">Order on Zomato Now</a>
+    </div>
+  </header>
+
+  <section class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 md:pt-24 pb-12 md:pb-20">
+      <div class="grid lg:grid-cols-[1.14fr_0.86fr] gap-12 lg:gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/[0.08] text-[12px] font-medium text-neutral-700 shadow-sm">
+            <i data-lucide="leaf" class="w-3.5 h-3.5 text-[#60745d]"></i>
+            100% Pure Veg • Student-friendly • Dine-in & Delivery
+          </div>
+          <h1 class="mt-5 text-[44px] md:text-[72px] leading-[0.93] tracking-[-0.035em] font-serif font-bold">
+            Fuel your day,<br/>
+            <em class="not-italic text-[#d9582b]">Delhi style.</em>
+          </h1>
+          <p class="mt-5 text-[17.5px] md:text-[19px] leading-relaxed text-neutral-600 max-w-xl">
+            Your cozy Palam adda for fresh Maggi, loaded burgers, thick wraps, delicious pastas, and refreshing cold coffee. ₹300 for two. No fuss, just full flavour.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#recommendations" class="inline-flex items-center gap-2 rounded-full bg-[#201712] hover:bg-black text-white px-5 py-3 text-[14.5px] font-semibold shadow transition-all">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> View Recommendations
+            </a>
+            <a href="https://wa.me/917696132376?text=Hi%20Re-Fuel!%20I%27d%20like%20to%20order." target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14.5px] font-semibold bg-white hover:bg-[#fffbf5] border border-black/[0.10] shadow-sm transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Order
+            </a>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-6 text-[13.5px] text-neutral-600">
+            <div class="flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 fill-[#e7a850] text-[#e7a850]"></i> 4.4 Rated · 1.1k+ Zomato orders</div>
+            <div class="flex items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4"></i> 30-min delivery in Palam</div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="relative rounded-[28px] overflow-hidden shadow-[0_30px_80px_rgba(56,34,19,0.2)] ring-1 ring-black/[0.07]">
+            <img src="https://images.pexels.com/photos/29833130/pexels-photo-29833130.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1100&w=1600" alt="Re-Fuel Cafe Delhi interior" class="w-full h-[420px] md:h-[520px] object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent"></div>
+          </div>
+
+          <div class="absolute -left-3 md:-left-8 bottom-6 md:bottom-8 bg-white rounded-[18px] shadow-[0_16px_42px_rgba(0,0,0,.18)] px-4 py-3 border border-black/[0.06] w-[230px]">
+            <div class="text-[11.5px] text-neutral-500 font-semibold">Most loved combo</div>
+            <div class="font-semibold text-[15px] text-neutral-900">Cold Coffee + Peri-Peri Fries</div>
+            <div class="text-[12.5px] text-neutral-600 mt-1">People order this 3× a week</div>
+          </div>
+
+          <div class="absolute -right-3 top-14 bg-[#fdefe2] rounded-[16px] px-4 py-2.5 border border-[#e9c6af] shadow-md">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-neutral-500">Cost for two</div>
+            <div class="text-[19px] font-[800] font-serif text-[#201712]">₹300</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recommendations" class="py-16 md:py-20 bg-gradient-to-b from-[#f8eee2] to-[#faf4eb]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-[12.5px] font-bold tracking-wider text-[#b44e24] uppercase">Customer Favourites</div>
+        <h2 class="text-[36px] md:text-[44px] tracking-[-0.025em] font-serif font-bold text-neutral-900 mt-1">Our Recommendations</h2>
+        <p class="text-neutral-600 text-[15px] mt-2">The absolute crowd-pleasers at Re-Fuel Bites. If you're confused, start right here!</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="group rounded-[24px] bg-white border border-[#e7cfba] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="relative h-[200px] overflow-hidden">
+            <img src="https://images.pexels.com/photos/2615323/pexels-photo-2615323.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Creamy Cold Coffee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 text-[10px] bg-[#d9582b] text-white font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Top Seller</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[20px] font-bold text-neutral-900">Cold Coffee</h3>
+              <p class="text-[13px] text-neutral-500 mt-1 leading-relaxed">Classic, smooth, thick and perfectly blended refreshment.</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-neutral-100">
+              <span class="font-serif text-[20px] font-extrabold text-[#201712]">₹70</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group rounded-[24px] bg-white border border-[#e7cfba] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="relative h-[200px] overflow-hidden">
+            <img src="https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Peri-Peri Fries" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 text-[10px] bg-[#201712] text-white font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Spicy Twist</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[20px] font-bold text-neutral-900">Peri-Peri Fries</h3>
+              <p class="text-[13px] text-neutral-500 mt-1 leading-relaxed">Golden crispy French fries tossed in spicy peri-peri seasoning.</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-neutral-100">
+              <span class="font-serif text-[20px] font-extrabold text-[#201712]">₹90</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group rounded-[24px] bg-white border border-[#e7cfba] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="relative h-[200px] overflow-hidden">
+            <img src="https://images.pexels.com/photos/1435896/pexels-photo-1435896.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="White Sauce Pasta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 text-[10px] bg-[#60745d] text-white font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Creamy Rich</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[20px] font-bold text-neutral-900">White Sauce Pasta</h3>
+              <p class="text-[13px] text-neutral-500 mt-1 leading-relaxed">Perfectly boiled pasta layered in rich, buttery, cheesy white sauce.</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-neutral-100">
+              <span class="font-serif text-[20px] font-extrabold text-[#201712]">₹120</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group rounded-[24px] bg-white border border-[#e7cfba] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="relative h-[200px] overflow-hidden">
+            <img src="https://images.pexels.com/photos/367915/pexels-photo-367915.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=400&w=600" alt="Garden Delight Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 text-[10px] bg-[#e7a850] text-neutral-900 font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Loaded Veggies</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[20px] font-bold text-neutral-900">Garden Delight</h3>
+              <p class="text-[13px] text-neutral-500 mt-1 leading-relaxed">Freshly rolled crust topped with crisp farm veggies and gooey cheese.</p>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-neutral-100">
+              <span class="font-serif text-[20px] font-extrabold text-[#201712]">₹110 <span class="text-[11px] text-neutral-400 font-sans font-normal">(S)</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+        <div>
+          <div class="text-[12.5px] font-semibold tracking-wider text-[#b44c24] uppercase">Pure Veg • Palam Favourites</div>
+          <h2 class="text-[36px] md:text-[48px] tracking-[-0.025em] font-serif font-bold text-neutral-900">The Re-Fuel Menu</h2>
+          <p class="text-neutral-600 text-[15.5px] mt-2 max-w-xl">Pure Vegetarian pocket-friendly classics. Made fresh on your order.</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-7">
+        
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Sandwich</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Grilled</div>
+            </div>
+            <div class="space-y-3 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Veg Mayo</span><div class="font-[700] text-neutral-900">₹70</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Grill Veggies</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Paneer taka-tak</span><div class="font-[700] text-neutral-900">₹90</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Paneer Tandoori</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Peppe-Paneer Corn Mayo</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Grilled</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Paneer Corn</span><div class="font-[700] text-neutral-900">₹110</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Open Pizza Sandwich</span><div class="font-[700] text-neutral-900">₹140</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Re-Fuel Special</span><div class="font-[700] text-neutral-900">₹150</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Spicy Lover</span><div class="font-[700] text-neutral-900">₹160</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Burger</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Juicy Buns</div>
+            </div>
+            <div class="space-y-3 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Classic Burger</span><div class="font-[700] text-neutral-900">₹60</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Mac Veggies Burger</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Mexican Burger</span><div class="font-[700] text-neutral-900">₹90</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Tandoori Burger</span><div class="font-[700] text-neutral-900">₹90</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Burger</span><div class="font-[700] text-neutral-900">₹90</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Paneer Burger</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Spicy Burger</span><div class="font-[700] text-neutral-900">₹120</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Double Cheese Burger</span><div class="font-[700] text-neutral-900">₹150</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Fries</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Crispy Cuts</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Plain Fries</span><div class="font-[700] text-neutral-900">₹60</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Masala Fries</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Peri-Peri Fries</span><div class="font-[700] text-neutral-900">₹90</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Mexican Fries</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Tandoori Fries</span><div class="font-[700] text-neutral-900">₹120</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Re-Fuel Special Fries</span><div class="font-[700] text-neutral-900">₹130</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Maggie</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">7-Min Noodles</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Plain Maggie</span><div class="font-[700] text-neutral-900">₹40</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Masala Maggie</span><div class="font-[700] text-neutral-900">₹50</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Peri-Peri Maggie</span><div class="font-[700] text-neutral-900">₹50</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Vegetable Maggie</span><div class="font-[700] text-neutral-900">₹70</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Makhani Maggie</span><div class="font-[700] text-neutral-900">₹70</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese & Corn Maggie</span><div class="font-[700] text-neutral-900">₹80</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Pasta</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Italian Vibe</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Red Sauce Pasta</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Mix Sauce Pasta</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">White Sauce Pasta</span><div class="font-[700] text-neutral-900">₹120</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Makhani Pasta</span><div class="font-[700] text-neutral-900">₹120</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Peri-Peri Cheese Pasta</span><div class="font-[700] text-neutral-900">₹130</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Baked Pasta</span><div class="font-[700] text-neutral-900">₹150</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Bread Bites</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Quick Bakes</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Bun Maska</span><div class="font-[700] text-neutral-900">₹29</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Toast Bread Butter</span><div class="font-[700] text-neutral-900">₹49</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Garlic Bread</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Stuffed Garlic Bread</span><div class="font-[700] text-neutral-900">₹120</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Spring Roll</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Crispy Rolls</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Spring Roll</span><div class="font-[700] text-neutral-900">₹70</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Peri-Peri Spring Roll</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Tandoori Spring roll</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Spring Roll</span><div class="font-[700] text-neutral-900">₹100</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Ice-Cream Brownie</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Desserts</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Vanilla + Brownie</span><div class="font-[700] text-neutral-900">₹80</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Kit-Kat + Brownie</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Oreo Brownie</span><div class="font-[700] text-neutral-900">₹100</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Kit-Kat Oreo Brownie</span><div class="font-[700] text-neutral-900">₹120</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Wraps</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Rolls</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Classic Wrap</span><div class="font-[700] text-neutral-900">₹69</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Veg Kebab Wrap</span><div class="font-[700] text-neutral-900">₹79</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Paneer Wrap</span><div class="font-[700] text-neutral-900">₹99</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Spicy Garlic Wrap</span><div class="font-[700] text-neutral-900">₹110</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Mania Wrap</span><div class="font-[700] text-neutral-900">₹120</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Quick Bites</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Street Flavours</div>
+            </div>
+            <div class="space-y-4 text-[14.5px]">
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Mumbai Vada Pav</span><div class="font-[700] text-neutral-900">₹39</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Onion Rings [5pc]</span><div class="font-[700] text-neutral-900">₹49</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Hara Bhara Kebab [4pc]</span><div class="font-[700] text-neutral-900">₹99</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Sticks [4pc]</span><div class="font-[700] text-neutral-900">₹139</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Corn & Nachos</h3>
+              <div class="text-[11.5px] font-medium text-neutral-500">Light Snacks</div>
+            </div>
+            <div class="space-y-3 text-[14.5px]">
+              <div class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider mb-1">Sweet Corn</div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Plain Corn</span><div class="font-[700] text-neutral-900">₹49</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Masala Corn</span><div class="font-[700] text-neutral-900">₹59</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Peri-Peri Corn</span><div class="font-[700] text-neutral-900">₹79</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheese Corn</span><div class="font-[700] text-neutral-900">₹89</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Re-Fuel Special Corn</span><div class="font-[700] text-neutral-900">₹99</div></div>
+              
+              <div class="text-[12px] font-bold text-neutral-400 uppercase tracking-wider pt-2 mb-1">Nachos</div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Classic Nachos</span><div class="font-[700] text-neutral-900">₹99</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Veggies Nachos</span><div class="font-[700] text-neutral-900">₹120</div></div>
+              <div class="flex items-baseline justify-between gap-4"><span class="text-neutral-800 font-medium">Cheesy Nachos</span><div class="font-[700] text-neutral-900">₹150</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[22px] bg-white border border-black/[0.078] p-5 md:p-6 shadow-sm flex flex-col justify-between md:col-span-2 xl:col-span-3">
+          <div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-neutral-100 pb-3 mb-4">
+              <h3 class="font-serif text-[22px] font-[700] tracking-[-0.010em] text-neutral-900">Pizza Hub</h3>
+              <div class="text-[12.5px] font-bold text-neutral-500">Sizes Available: Small | Medium</div>
+            </div>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 text-[14.5px]">
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Margherita</span><div class="font-[700] text-neutral-900">₹80 | ₹140</div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Golden Globe</span><div class="font-[700] text-neutral-900">₹90 | ₹160</div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Indian Grill</span><div class="font-[700] text-neutral-900">₹100 | ₹160</div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Garden Delight</span><div class="font-[700] text-neutral-900">₹110 | ₹180</div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Tandoori Paneer</span><div class="font-[700] text-neutral-900">₹120 | ₹200</div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Peri-Peri Paneer</span><div class="font-[700] text-neutral-900">₹120 | ₹200</div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Hot & Spicy</span><div class="font-[700] text-neutral-900">₹240 <span class="text-[11px] font-normal text-neutral-400">(M)</span></div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Peppy Paneer</span><div class="font-[700] text-neutral-900">₹250 <span class="text-[11px] font-normal text-neutral-400">(M)</span></div>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl">
+                <span class="text-neutral-800 font-medium">Paneer Makhani</span><div class="font-[700] text-neutral-900">₹290 <span class="text-[11px] font-normal text-neutral-400">(M)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-4 text-[12.7px] text-neutral-600 font-medium">
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#3d8a4d]"></i> GST Inclusive</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#3d8a4d]"></i> *Add extra cheese @ ₹30</span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4 text-[#3d8a4d]"></i> Jain options on request</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-[#f4e7d9]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5">
+          <h3 class="text-[30px] md:text-[36px] tracking-[-0.02em] font-serif font-bold text-neutral-900">A tiny, warm corner in Palam</h3>
+          <p class="text-neutral-700 mt-3 text-[15.6px] leading-relaxed">Brick-leaning walls, wooden tables, good food, and friends catching up till late. Bring your laptop, bring your gang, bring an appetite. We roll Maggi in 7 minutes flat.</p>
+          <ul class="mt-5 text-[14.4px] text-neutral-700 space-y-2 font-medium">
+            <li class="flex items-center gap-2">· Indoor seating – 24 covers</li>
+            <li class="flex items-center gap-2">· Free Wi-Fi • High-speed charging points</li>
+            <li class="flex items-center gap-2">· Perfect for birthdays / small meetups</li>
+            <li class="flex items-center gap-2">· Takeaway & quick delivery in 3km radius</li>
+          </ul>
+        </div>
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="rounded-[18px] overflow-hidden ring-1 ring-black/[0.06] bg-white shadow-sm">
+            <img src="https://images.pexels.com/photos/33104714/pexels-photo-33104714.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=1200" alt="Tasty food fresh" class="w-full h-full object-cover min-h-[150px] hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="row-span-2 rounded-[18px] overflow-hidden ring-1 ring-black/[0.06] bg-white shadow-sm">
+            <img src="https://images.pexels.com/photos/28525199/pexels-photo-28525199.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Thick loaded cold coffee glass" class="w-full h-full object-cover min-h-[150px] hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="rounded-[18px] overflow-hidden ring-1 ring-black/[0.06] bg-white shadow-sm">
+            <img src="https://images.pexels.com/photos/9661541/pexels-photo-9661541.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=920&w=900" alt="Cafe vibe aesthetic spot" class="w-full h-full object-cover min-h-[150px] hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="rounded-[18px] overflow-hidden ring-1 ring-black/[0.06] bg-white shadow-sm">
+            <img src="https://images.pexels.com/photos/27287003/pexels-photo-27287003.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=720&w=900" alt="Vegetarian food feast table Spread" class="w-full h-full object-cover min-h-[150px] hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="rounded-[18px] overflow-hidden ring-1 ring-black/[0.06] bg-white shadow-sm">
+            <img src="https://images.pexels.com/photos/37549121/pexels-photo-37549121.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=800&w=800" alt="Premium coffee art latte" class="w-full h-full object-cover min-h-[150px] hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="rounded-[18px] overflow-hidden ring-1 ring-black/[0.06] bg-white shadow-sm">
+            <img src="https://images.pexels.com/photos/31109619/pexels-photo-31109619.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=820&w=900" alt="Desi hot maggi noodles preparation" class="w-full h-full object-cover min-h-[150px] hover:scale-105 transition-transform duration-300" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-8 border-b border-black/[0.04] pb-4">
+        <div>
+          <h3 class="text-[30px] md:text-[38px] tracking-[-0.02em] font-serif font-bold text-neutral-900">Delhi loves us back</h3>
+          <div class="text-[13.5px] text-neutral-600 mt-1">Community Reviews Summary</div>
+        </div>
+        <div class="text-[14px] font-bold text-neutral-800 bg-[#fffbf5] border border-black/[0.08] px-3.5 py-1.5 rounded-full shadow-sm">4.4 ★ · 1,100+ ratings</div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <div class="rounded-[20px] bg-white border border-black/[0.08] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 text-[#f2b144] mb-3" data-stars="5"></div>
+            <p class="text-[15.1px] leading-relaxed text-neutral-800 italic font-medium">“My adda for a quick bite after college. Maggi is exactly like hostel wala but better. Super affordable!”</p>
+          </div>
+          <div class="mt-4 text-[13.2px] text-neutral-600 font-semibold border-t border-neutral-100 pt-3">Anjali R. · <span class="font-normal text-neutral-500">Palam Local</span></div>
+        </div>
+
+        <div class="rounded-[20px] bg-white border border-black/[0.08] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 text-[#f2b144] mb-3" data-stars="5"></div>
+            <p class="text-[15.1px] leading-relaxed text-neutral-800 italic font-medium">“Cold coffee is creamy. Burger came hot. Re-Fuel never disappoints, order at least twice a week.”</p>
+          </div>
+          <div class="mt-4 text-[13.2px] text-neutral-600 font-semibold border-t border-neutral-100 pt-3">Kunal Mehra · <span class="font-normal text-neutral-500">Swiggy Order</span></div>
+        </div>
+
+        <div class="rounded-[20px] bg-white border border-black/[0.08] p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 text-[#f2b144] mb-3" data-stars="4"></div>
+            <p class="text-[15.1px] leading-relaxed text-neutral-800 italic font-medium">“Cozy little corner in Raj Nagar. White sauce pasta and cold coffee combo is my fav. Pure veg, very clean.”</p>
+          </div>
+          <div class="mt-4 text-[13.2px] text-neutral-600 font-semibold border-t border-neutral-100 pt-3">Simran K. · <span class="font-normal text-neutral-500">Visited Dec</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="py-14 md:py-20 bg-[#f3e6d8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="text-[12.5px] font-semibold tracking-wider text-[#b44c24] uppercase">Come say hi</div>
+          <h3 class="text-[36px] md:text-[44px] tracking-[-0.025em] font-serif font-bold text-neutral-900">Visit Re-Fuel, Palam</h3>
+          <div class="mt-4 text-[16.2px] text-neutral-800 leading-relaxed font-medium">
+            Plot H-2/126, Mahavir Enclave,<br/>
+            Bengali Colony Road, Palam,<br/>
+            New Delhi – 110045<br/>
+            <span class="text-neutral-500 text-[14px] font-normal block mt-1">Also listed as: RZ 692/A, Raj Nagar, Old Mehrauli Road</span>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button onclick="executeClipboardCopy('Plot H-2/126, Mahavir Enclave, Bengali Colony Road, Palam, New Delhi – 110045')" class="rounded-full px-4 py-2 text-[13px] font-semibold bg-white border border-black/[0.13] shadow-sm inline-flex items-center gap-1.5 hover:bg-neutral-50 transition-colors">
+              <i data-lucide="share-2" class="w-4 h-4"></i> Copy address
+            </button>
+            <a href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m2!1m12!1m3!1d3503.208756910793!2d77.0763311!3d28.593532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b46a16616bd%3A0x7be8e1f5c66e2c38!2sMahavir+Enclave%2C+Palam%2C+New+Delhi!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin2" target="_blank" rel="noreferrer" class="rounded-full px-4 py-2 text-[13px] font-semibold bg-white border border-black/[0.13] shadow-sm inline-flex items-center gap-1.5 hover:bg-neutral-50 transition-colors">
+              <i data-lucide="navigation" class="w-4 h-4"></i> Open in Google Maps
+            </a>
+          </div>
+
+          <div class="mt-7 grid sm:grid-cols-2 gap-4 text-[14.4px]">
+            <div class="rounded-[16px] bg-white border border-black/[0.09] px-4 py-3.5 shadow-sm">
+              <div class="flex items-center gap-2 text-neutral-500 text-[12.8px] font-medium"><i data-lucide="clock" class="w-4 h-4"></i> Hours</div>
+              <div class="font-bold text-neutral-800 mt-1">Mon – Sun, 10:00 AM – 11:00 PM</div>
+            </div>
+            <div class="rounded-[16px] bg-white border border-black/[0.09] px-4 py-3.5 shadow-sm">
+              <div class="flex items-center gap-2 text-neutral-500 text-[12.8px] font-medium"><i data-lucide="phone" class="w-4 h-4"></i> Call / WhatsApp</div>
+              <div class="font-bold text-neutral-800 mt-1">+91 76961 32376<br/>+91 84279 14376</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[24px] overflow-hidden shadow-[0_22px_60px_rgba(80,42,18,.18)] ring-1 ring-black/[0.08] bg-white">
+          <iframe
+            title="Re-Fuel Cafe Palam Map Pinpoint Location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m2!1m12!1m3!1d3503.208756910793!2d77.0763311!3d28.593532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b46a16616bd%3A0x7be8e1f5c66e2c38!2sMahavir+Enclave%2C+Palam%2C+New+Delhi!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin1"
+            class="w-full h-[380px] md:h-[470px] border-0"
+            loading="lazy"
+            allowfullscreen=""
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="px-4 py-3.5 text-[12.7px] text-neutral-600 flex items-center justify-between bg-white font-medium">
+            <span>Re-Fuel Bites • Palam, New Delhi</span>
+            <a class="text-[#b44c24] font-semibold hover:underline" href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m2!1m12!1m3!1d3503.208756910793!2d77.0763311!3d28.593532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b46a16616bd%3A0x7be8e1f5c66e2c38!2sMahavir+Enclave%2C+Palam%2C+New+Delhi!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin2" target="_blank" rel="noreferrer">Get Directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-start">
+        
+        <div>
+          <h3 class="text-[32px] md:text-[40px] tracking-[-0.022em] font-serif font-bold text-neutral-900">Book a table / party</h3>
+          <p class="text-neutral-600 mt-2 text-[15.5px] max-w-md">Small birthdays, kitty parties, college reunions — we’ll set up the corner table for you. No booking fee.</p>
+
+          <form id="reservation-submission-form" class="mt-6 bg-white border border-black/[0.08] rounded-[22px] p-5 md:p-6 shadow-sm space-y-4">
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <input name="name" type="text" required placeholder="Your name" class="w-full rounded-xl border border-neutral-300 px-3.5 py-3 text-[14.5px] bg-[#fffcf9] outline-none focus:border-[#cb6938] transition-all"/>
+              <input name="phone" type="tel" required placeholder="WhatsApp number" class="w-full rounded-xl border border-neutral-300 px-3.5 py-3 text-[14.5px] bg-[#fffcf9] outline-none focus:border-[#cb6938] transition-all"/>
+              <input name="date" type="date" required class="w-full rounded-xl border border-neutral-300 px-3.5 py-3 text-[14.5px] bg-[#fffcf9] outline-none focus:border-[#cb6938] transition-all"/>
+              <input name="guests" type="number" required min="2" max="28" placeholder="Number of Guests" class="w-full rounded-xl border border-neutral-300 px-3.5 py-3 text-[14.5px] bg-[#fffcf9] outline-none focus:border-[#cb6938] transition-all"/>
+            </div>
+            <textarea name="note" placeholder="Any special requests or occasions (e.g., Anniversary, Birthday party setup)?" rows="3" class="w-full rounded-xl border border-neutral-300 px-3.5 py-3 text-[14.5px] bg-[#fffcf9] outline-none focus:border-[#cb6938] transition-all"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div class="text-[12.7px] text-neutral-500 font-medium">We reply on WhatsApp, usually under 20 mins.</div>
+              <button type="submit" class="rounded-full bg-[#201712] hover:bg-black text-white px-6 py-3 text-[14px] font-semibold shadow transition-all">Send booking request</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-[22px] border border-black/[0.08] bg-white p-6 shadow-sm">
+            <div class="text-[12.5px] text-neutral-500 uppercase tracking-wider font-bold">Order Online</div>
+            <h4 class="text-[22px] mt-1 text-neutral-900 font-serif font-bold">Dine • Takeaway • Delivery</h4>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a href="https://www.zomato.com/ncr/re-fuel-cafe-palam-new-delhi" target="_blank" rel="noreferrer" class="rounded-full px-5 py-2.5 bg-[#e23744] hover:bg-[#cb2f3b] text-white text-[13.5px] font-bold shadow-sm transition-colors">Zomato Channels</a>
+              <a href="https://wa.me/917696132376" target="_blank" rel="noreferrer" class="rounded-full px-5 py-2.5 bg-[#25d366] hover:bg-[#20ba59] text-white text-[13.5px] font-bold shadow-sm transition-colors">WhatsApp Direct</a>
+              <a href="tel:+917696132376" class="rounded-full px-5 py-2.5 border border-neutral-300 text-[13.5px] font-bold bg-white text-neutral-800 hover:bg-neutral-50 transition-colors">Call Kitchen</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t border-black/[0.08] bg-[#fffbf5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10 text-[14.2px]">
+        <div>
+          <div class="text-[20px] font-[700] font-serif text-neutral-900">Re-Fuel Bites</div>
+          <p class="text-neutral-600 mt-2 leading-relaxed">Pure-veg Delhi neighbourhood cafe. Burgers, Maggi, wraps & cold coffee. Palam, New Delhi.</p>
+          <div class="mt-4 text-neutral-500 text-[13px] font-medium">© <span id="current-year-display"></span> Re-Fuel Bites Corporation</div>
+        </div>
+        <div>
+          <div class="font-bold text-neutral-900 mb-3">Visit Outlets</div>
+          <div class="text-neutral-700 space-y-1 font-medium">
+            <p>Plot H-2/126, Mahavir Enclave</p>
+            <p>Palam, New Delhi 110045</p>
+          </div>
+        </div>
+        <div>
+          <div class="font-bold text-neutral-900 mb-3">Order Desk</div>
+          <ul class="space-y-2 text-neutral-700 font-medium">
+            <li><a class="hover:underline text-[#b44c24]" href="https://www.zomato.com/ncr/re-fuel-cafe-palam-new-delhi" target="_blank" rel="noreferrer">Zomato Online Channel</a></li>
+            <li><a class="hover:underline" href="tel:+917696132376">Call Line: +91 76961 32376</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('current-year-display').innerText = new Date().getFullYear();
+
+    function triggerAppToast(variant, message) {
+      const toastElement = document.getElementById('sonner-toast-bridge');
+      const textElement = document.getElementById('toast-text-content');
+      const iconElement = document.getElementById('toast-icon-placeholder');
+      
+      toastElement.className = "flex items-center gap-2 active " + variant;
+      textElement.innerText = message;
+      
+      if(variant === 'success') {
+        iconElement.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-[#42d275]"></i>`;
+      } else {
+        iconElement.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-[#d9582b]"></i>`;
+      }
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toastElement.classList.remove('active');
+      }, 3500);
+    }
+
+    function executeClipboardCopy(textToCopy) {
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        triggerAppToast('success', 'Address copied to clipboard!');
+      });
+    }
+
+    function toggleMobileMenu() {
+      const tray = document.getElementById('mobile-nav-tray');
+      tray.classList.toggle('hidden');
+    }
+
+    function recomputeOperationalHours() {
+      const currentMoment = new Date();
+      const relativeHourDecimal = currentMoment.getHours() + currentMoment.getMinutes() / 60;
+      const isCurrentlyOpen = relativeHourDecimal >= 10 && relativeHourDecimal < 23;
+      
+      const statusIndicatorDot = document.getElementById('status-clock-dot');
+      const statusIndicatorLabel = document.getElementById('status-clock-label');
+      
+      if (isCurrentlyOpen) {
+        statusIndicatorDot.className = "w-1.5 h-1.5 rounded-full bg-[#42d275]";
+        statusIndicatorLabel.innerText = "Open now";
+      } else {
+        statusIndicatorDot.className = "w-1.5 h-1.5 rounded-full bg-[#f08a5c]";
+        statusIndicatorLabel.innerText = "Closed";
+      }
+    }
+    recomputeOperationalHours();
+    setInterval(recomputeOperationalHours, 30000);
+
+    document.querySelectorAll('[data-stars]').forEach(card => {
+      const targetStarCount = parseInt(card.getAttribute('data-stars'));
+      let starHtmlArray = '';
+      for(let step = 0; step < 5; step++) {
+        if(step < targetStarCount) {
+          starHtmlArray += `<i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>`;
+        } else {
+          starHtmlArray += `<i data-lucide="star" class="w-3.5 h-3.5 text-neutral-300"></i>`;
+        }
+      }
+      card.innerHTML = starHtmlArray;
+    });
+    lucide.createIcons();
+
+    document.getElementById('reservation-submission-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const parsedFormData = new FormData(this);
+      const guestClientName = parsedFormData.get('name') || 'friend';
+      triggerAppToast('success', `Thanks ${guestClientName}! We’ll WhatsApp you to confirm in ~10 mins.`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
